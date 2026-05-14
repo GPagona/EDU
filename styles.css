@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --board-shape-fill: #3b82f6;
+  --card-shape-fill: #f97316;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #f3f7ff, #eefbf4);
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+.app {
+  width: min(960px, 92vw);
+  margin: 0 auto;
+  padding: 2rem 0 2.5rem;
+}
+
+.screen {
+  display: none;
+}
+
+.screen-active {
+  display: block;
+}
+
+#welcome-screen {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.btn-secondary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.cell {
+  background: #ffffff;
+  border: 2px solid #dbeafe;
+  border-radius: 14px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.6rem;
+  transition: opacity 140ms ease, transform 140ms ease, border-color 140ms ease;
+}
+
+.cell:hover {
+  border-color: #60a5fa;
+}
+
+.cell.eliminated {
+  opacity: 0.2;
+  transform: scale(0.98);
+}
+
+.shape-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.shape-figure {
+  width: 80px;
+  height: 80px;
+}
+
+.shape-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.shape-board svg * {
+  fill: var(--board-shape-fill) !important;
+  stroke: #0f172a !important;
+}
+
+.shape-card svg * {
+  fill: var(--card-shape-fill) !important;
+  stroke: #0f172a !important;
+}
+
+.shape-name {
+  text-align: center;
+  line-height: 1.1;
+}
+
+.shape-name-board {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.shape-name-card {
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 400;
+}
+
+.card-area {
+  margin-top: 3.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.target-card {
+  width: min(220px, 70vw);
+  min-height: 180px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid #bae6fd;
+  box-shadow: 0 10px 20px rgba(14, 116, 144, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.target-card .shape-wrap {
+  width: 130px;
+}
+
+.target-card .shape-figure {
+  width: 130px;
+  height: 130px;
+}
+
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
